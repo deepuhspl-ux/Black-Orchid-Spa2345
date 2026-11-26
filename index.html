@@ -1,141 +1,492 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Black Orchid Spa | Relaxation & Wellness</title>
+    <title>Black Orchid Spa | Luxury Wellness & Massage in Haridwar</title>
+    <meta name="description" content="Black Orchid Spa in Haridwar - Relax, Rejuvenate, Feel the Difference. Call or WhatsApp +91 9997376448 to book your luxury spa therapy today.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Playfair Display, Great Vibes & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for crisp icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        script: ['"Great Vibes"', 'cursive'],
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        spaDark: '#090608',
+                        spaBrown: '#120B10',
+                        spaCard: '#170E14',
+                        spaGold: '#F5C542',
+                        spaGoldLight: '#FFE68A',
+                        spaGoldDark: '#B88314',
+                        orchidMagenta: '#D946EF',
+                        orchidLight: '#F0ABFC',
+                        callRed: '#B91C1C',
+                        callRedDark: '#7F1D1D',
+                    }
+                }
+            }
+        }
+    </script>
+
     <style>
+        /* Custom deep dark luxury visual effects */
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            margin: 0;
-            padding: 0;
-            background-color: #faf8f5;
-            color: #333;
-            line-height: 1.6;
+            background-color: #090608;
+            color: #fffaf0;
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(245, 197, 66, 0.14) 0%, rgba(9, 6, 8, 0) 60%),
+                radial-gradient(circle at 85% 15%, rgba(217, 70, 239, 0.14) 0%, rgba(9, 6, 8, 0) 45%),
+                radial-gradient(circle at 15% 40%, rgba(185, 28, 28, 0.10) 0%, rgba(9, 6, 8, 0) 50%);
         }
-        header {
-            background: linear-gradient(135deg, #1f1b24, #3b2d4a);
-            color: #fff;
-            text-align: center;
-            padding: 60px 20px;
+
+        .gold-text-gradient {
+            background: linear-gradient(180deg, #fff3b8 0%, #F5C542 52%, #b88212 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0px 4px 22px rgba(245, 197, 66, 0.28);
         }
-        header h1 {
-            margin: 0;
-            font-size: 2.5em;
-            letter-spacing: 1px;
-            color: #e6c675;
+
+        .gold-pill-badge {
+            background: linear-gradient(180deg, #ffe88e 0%, #F5C542 50%, #c98d14 100%);
+            box-shadow: 0 0 28px rgba(245, 197, 66, 0.45), inset 0 2px 3px rgba(255, 255, 255, 0.75);
         }
-        header p {
-            max-width: 600px;
-            margin: 15px auto 25px;
-            font-size: 1.1em;
-            color: #e0e0e0;
+
+        .call-banner-btn {
+            background: linear-gradient(180deg, #dc2626 0%, #B91C1C 55%, #7f1d1d 100%);
+            border: 3px solid #F5C542;
+            box-shadow: 0 0 28px rgba(245, 197, 66, 0.5), 0 10px 25px rgba(0, 0, 0, 0.85);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
-        .btn-whatsapp {
-            display: inline-block;
-            background-color: #25D366;
-            color: #fff;
-            padding: 14px 28px;
-            font-size: 1.1em;
-            font-weight: bold;
-            text-decoration: none;
-            border-radius: 30px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+
+        .call-banner-btn:hover {
+            transform: translateY(-2px) scale(1.01);
+            box-shadow: 0 0 36px rgba(245, 197, 66, 0.8), 0 14px 30px rgba(0, 0, 0, 0.9);
         }
-        .container {
-            max-width: 900px;
-            margin: 30px auto;
-            padding: 0 20px;
+
+        .whatsapp-btn {
+            background: linear-gradient(180deg, #22c55e 0%, #15803d 100%);
+            border: 2px solid #86efac;
+            box-shadow: 0 0 24px rgba(34, 197, 94, 0.35), 0 10px 25px rgba(0, 0, 0, 0.75);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
-        .section {
-            background: #fff;
-            padding: 25px;
-            margin-bottom: 25px;
-            border-radius: 12px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+
+        .whatsapp-btn:hover {
+            transform: translateY(-2px) scale(1.01);
+            box-shadow: 0 0 32px rgba(34, 197, 94, 0.65), 0 14px 30px rgba(0, 0, 0, 0.85);
         }
-        h2 {
-            color: #3b2d4a;
-            border-bottom: 2px solid #e6c675;
-            padding-bottom: 8px;
-            margin-top: 0;
+
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 22px rgba(245, 197, 66, 0.45); }
+            50% { box-shadow: 0 0 38px rgba(245, 197, 66, 0.85); }
         }
-        .service-item {
-            margin-bottom: 15px;
-            padding-bottom: 10px;
-            border-bottom: 1px solid #eee;
-        }
-        .service-item:last-child {
-            border-bottom: none;
-        }
-        .service-item h3 {
-            margin: 0 0 5px;
-            color: #1f1b24;
-            font-size: 1.15em;
-        }
-        footer {
-            text-align: center;
-            padding: 25px 20px;
-            background-color: #1f1b24;
-            color: #ccc;
-            font-size: 0.95em;
-        }
-        footer a {
-            color: #e6c675;
-            text-decoration: none;
+
+        .animate-gold-pulse {
+            animation: pulseGlow 2.8s infinite ease-in-out;
         }
     </style>
 </head>
-<body>
+<body class="font-sans antialiased selection:bg-spaGold selection:text-spaDark pb-24 md:pb-0">
 
-    <header>
-        <h1>Black Orchid Spa</h1>
-        <p>Experience pure relaxation and rejuvenation. Step away from daily stress into a peaceful sanctuary offering bespoke massages, revitalizing body therapies, and holistic wellness treatments.</p>
-        <a href="https://wa.me/919997376448?text=Hello%20Black%20Orchid%20Spa,%20could%20you%20please%20tell%20me%20more%20about%20it?" class="btn-whatsapp" target="_blank">Chat on WhatsApp</a>
+    <!-- Top Quick Contact Bar -->
+    <header class="sticky top-0 z-40 bg-[#090608]/95 backdrop-blur-md border-b border-spaGold/30 shadow-2xl">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+            <!-- Brand Mini Title -->
+            <a href="#" class="flex items-center gap-2.5">
+                <!-- Inline SVG Magenta Orchid Emblem -->
+                <svg class="w-8 h-8 shrink-0 drop-shadow-[0_0_10px_rgba(217,70,239,0.85)]" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M32 6C25 14 23 23 32 30C41 23 39 14 32 6Z" fill="#D946EF"/>
+                    <path d="M10 24C14 16 24 17 30 28C21 32 13 31 10 24Z" fill="#A21CAF"/>
+                    <path d="M54 24C50 16 40 17 34 28C43 32 51 31 54 24Z" fill="#A21CAF"/>
+                    <path d="M14 46C12 37 20 31 30 33C27 42 20 48 14 46Z" fill="#E879F9"/>
+                    <path d="M50 46C52 37 44 31 34 33C37 42 44 48 50 46Z" fill="#E879F9"/>
+                    <circle cx="32" cy="31" r="5" fill="#F5C542"/>
+                </svg>
+                <div class="leading-tight">
+                    <span class="block font-serif font-extrabold text-base sm:text-lg tracking-wide text-white uppercase">
+                        Black <span class="text-spaGold">Orchid</span> Spa
+                    </span>
+                    <span class="block text-[11px] font-semibold uppercase tracking-widest text-spaGoldLight/90">
+                        <i class="fa-solid fa-location-dot text-red-500 mr-1"></i>Haridwar
+                    </span>
+                </div>
+            </a>
+
+            <!-- Top Right Highlighted Number & Quick Action -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <a href="tel:+919997376448" class="hidden sm:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#120B10] border border-spaGold/50 text-spaGold font-extrabold text-sm hover:bg-spaGold hover:text-[#090608] transition">
+                    <i class="fa-solid fa-phone-volume"></i>
+                    <span>+91 9997376448</span>
+                </a>
+                <a href="https://wa.me/919997376448?text=Hello%20Black%20Orchid%20Spa%2C%20could%20you%20please%20tell%20me%20more%20about%20it%3F" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-green-600 hover:bg-green-500 text-white font-bold text-xs sm:text-sm shadow-md transition">
+                    <i class="fa-brands fa-whatsapp text-base"></i>
+                    <span>WhatsApp</span>
+                </a>
+            </div>
+        </div>
     </header>
 
-    <div class="container">
-        <div class="section">
-            <h2>About Us</h2>
-            <p>At <strong>Black Orchid Spa</strong>, your comfort and well-being come first. Our trained and certified therapists specialize in tailored relaxation therapies, aromatherapy, and deep-tissue treatments in a calm, hygienic, and soothing environment. Whether you need relief from muscle fatigue or simply want a peaceful break, we ensure a refreshing experience every time you visit.</p>
-        </div>
+    <!-- HERO SECTION -->
+    <main>
+        <section class="relative overflow-hidden pt-8 pb-12 sm:pt-14 sm:pb-16 px-4 border-b border-spaGold/25">
+            <!-- Decorative Orchid & Gold Ambient Glows -->
+            <div class="pointer-events-none absolute -top-16 -left-16 w-72 h-72 rounded-full bg-orchidMagenta/20 blur-3xl"></div>
+            <div class="pointer-events-none absolute -top-12 -right-12 w-72 h-72 rounded-full bg-spaGold/15 blur-3xl"></div>
 
-        <div class="section">
-            <h2>Our Services</h2>
-            <div class="service-item">
-                <h3>Full Body Relaxation Massage</h3>
-                <p>Designed to relieve everyday stress and restore natural energy to your body.</p>
-            </div>
-            <div class="service-item">
-                <h3>Aromatherapy</h3>
-                <p>Soothing massage with fragrant essential oils for complete mental and physical calm.</p>
-            </div>
-            <div class="service-item">
-                <h3>Deep Tissue Massage</h3>
-                <p>Targeted relief for chronic muscle tension, stiffness, and body aches.</p>
-            </div>
-            <div class="service-item">
-                <h3>Body Scrub & Polishing</h3>
-                <p>Gentle exfoliation to refresh, nourish, and brighten your skin.</p>
-            </div>
-            <div class="service-item">
-                <h3>Head, Neck & Shoulder Therapy</h3>
-                <p>Quick and effective relief from upper body fatigue and tension headaches.</p>
-            </div>
-        </div>
+            <div class="max-w-4xl mx-auto text-center relative z-10">
+                
+                <!-- Decorative Golden Arch & Magenta Orchid Crest -->
+                <div class="flex flex-col items-center justify-center mb-3">
+                    <div class="relative flex items-center justify-center w-full max-w-md">
+                        <div class="h-[2px] flex-1 bg-gradient-to-r from-transparent via-spaGold to-spaGold"></div>
+                        <div class="mx-3 p-2.5 rounded-full bg-[#120B10] border border-spaGold/60 shadow-[0_0_24px_rgba(217,70,239,0.65)]">
+                            <!-- Orchid SVG -->
+                            <svg class="w-11 h-11 sm:w-14 sm:h-14" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <path d="M32 4C23 14 21 24 32 31C43 24 41 14 32 4Z" fill="#D946EF"/>
+                                <path d="M8 23C13 14 24 16 30 28C20 33 11 31 8 23Z" fill="#A21CAF"/>
+                                <path d="M56 23C51 14 40 16 34 28C44 33 53 31 56 23Z" fill="#A21CAF"/>
+                                <path d="M13 48C10 38 19 31 30 34C27 44 19 50 13 48Z" fill="#F0ABFC"/>
+                                <path d="M51 48C54 38 45 31 34 34C37 44 45 50 51 48Z" fill="#F0ABFC"/>
+                                <ellipse cx="32" cy="32" rx="6" ry="5" fill="#F5C542"/>
+                                <circle cx="32" cy="32" r="2.5" fill="#991B1B"/>
+                            </svg>
+                        </div>
+                        <div class="h-[2px] flex-1 bg-gradient-to-l from-transparent via-spaGold to-spaGold"></div>
+                    </div>
+                </div>
 
-        <div class="section">
-            <h2>Contact & Booking</h2>
-            <p><strong>Phone / WhatsApp:</strong> <a href="tel:+919997376448">+91 9997376448</a></p>
-            <p>Click below to book your appointment directly on WhatsApp:</p>
-            <a href="https://wa.me/919997376448?text=Hello%20Black%20Orchid%20Spa,%20could%20you%20please%20tell%20me%20more%20about%20it?" class="btn-whatsapp" target="_blank">Book Appointment Now</a>
+                <!-- BOLD BRAND NAME -->
+                <h1 class="font-serif font-black tracking-tight leading-none drop-shadow-[0_6px_22px_rgba(0,0,0,0.95)]">
+                    <span class="block text-4xl sm:text-6xl md:text-7xl text-white uppercase">
+                        Black <span class="gold-text-gradient">Orchid</span>
+                    </span>
+                    <span class="inline-flex items-center justify-center gap-4 mt-1 sm:mt-2">
+                        <span class="w-10 sm:w-20 h-[3px] rounded-full bg-gradient-to-r from-transparent to-spaGold"></span>
+                        <span class="font-script text-5xl sm:text-7xl md:text-8xl gold-text-gradient font-normal px-1">
+                            Spa
+                        </span>
+                        <span class="w-10 sm:w-20 h-[3px] rounded-full bg-gradient-to-l from-transparent to-spaGold"></span>
+                    </span>
+                </h1>
+
+                <!-- GOLD LOCATION PILL BADGE -->
+                <div class="mt-4 sm:mt-5 flex justify-center">
+                    <div class="gold-pill-badge inline-flex items-center gap-2.5 px-7 py-2 sm:px-9 sm:py-2.5 rounded-full border-2 border-white/85">
+                        <i class="fa-solid fa-location-dot text-red-600 text-xl sm:text-2xl drop-shadow"></i>
+                        <span class="text-[#090608] font-extrabold text-xl sm:text-2xl tracking-wide uppercase">
+                            Haridwar
+                        </span>
+                    </div>
+                </div>
+
+                <!-- ELEGANT ITALIC TAGLINE -->
+                <p class="mt-5 sm:mt-6 font-serif italic font-bold text-lg sm:text-2xl md:text-3xl text-spaGoldLight tracking-wide drop-shadow">
+                    “Relax... <span class="text-white">Rejuvenate...</span> Feel the Difference...”
+                </p>
+                <div class="mx-auto mt-2 w-48 sm:w-64 h-[2px] bg-gradient-to-r from-transparent via-spaGold to-transparent"></div>
+
+                <!-- HIGHLIGHTED MAIN CONTACT BOX -->
+                <div class="mt-8 sm:mt-10 max-w-2xl mx-auto rounded-3xl bg-[#120B10]/95 border-2 border-spaGold/75 p-5 sm:p-7 shadow-[0_20px_50px_rgba(0,0,0,0.95)] backdrop-blur-sm">
+                    <p class="text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-spaGoldLight mb-1">
+                        Direct Appointment &amp; Inquiry Helpline
+                    </p>
+                    <h2 class="font-serif font-extrabold text-xl sm:text-2xl text-white">
+                        Black Orchid Spa — Haridwar
+                    </h2>
+                    
+                    <!-- Extra Large Bold Display of Phone Number -->
+                    <div class="my-3 py-2.5 px-5 rounded-2xl bg-[#090608] border border-spaGold/40 inline-block shadow-inner">
+                        <a href="tel:+919997376448" class="font-sans font-black text-3xl sm:text-5xl tracking-wider text-spaGold hover:text-white transition">
+                            +91 9997376448
+                        </a>
+                    </div>
+
+                    <!-- PRIMARY CTA BUTTONS -->
+                    <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
+                        <!-- Call Button -->
+                        <a href="tel:+919997376448" class="call-banner-btn animate-gold-pulse flex items-center justify-center gap-3 w-full py-4 px-5 rounded-full text-white font-black text-lg sm:text-xl tracking-wide">
+                            <span class="w-10 h-10 rounded-full bg-white text-[#090608] flex items-center justify-center shrink-0 shadow-md">
+                                <i class="fa-solid fa-phone text-lg"></i>
+                            </span>
+                            <span class="leading-tight text-left">
+                                <span class="block text-xs font-bold uppercase text-spaGoldLight">Tap to Call Now</span>
+                                <span class="block text-white">+91 9997376448</span>
+                            </span>
+                        </a>
+
+                        <!-- WhatsApp Chat Button -->
+                        <a href="https://wa.me/919997376448?text=Hello%20Black%20Orchid%20Spa%2C%20could%20you%20please%20tell%20me%20more%20about%20it%3F" target="_blank" rel="noopener noreferrer" class="whatsapp-btn flex items-center justify-center gap-3 w-full py-4 px-5 rounded-full text-white font-black text-lg sm:text-xl tracking-wide">
+                            <span class="w-10 h-10 rounded-full bg-white text-green-700 flex items-center justify-center shrink-0 shadow-md">
+                                <i class="fa-brands fa-whatsapp text-2xl"></i>
+                            </span>
+                            <span class="leading-tight text-left">
+                                <span class="block text-xs font-bold uppercase text-green-100">Instant Reply</span>
+                                <span class="block text-white">WhatsApp Chat</span>
+                            </span>
+                        </a>
+                    </div>
+
+                    <!-- Copy Number Helper (Opening hours removed) -->
+                    <div class="mt-4 flex items-center justify-center text-xs sm:text-sm text-amber-100/80">
+                        <button type="button" onclick="copyPhoneNumber()" class="px-4 py-1.5 rounded-full bg-[#090608]/80 border border-spaGold/30 text-spaGold hover:border-spaGold font-semibold inline-flex items-center gap-1.5 cursor-pointer transition">
+                            <i class="fa-regular fa-copy"></i> <span id="copyText">Copy Phone Number</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- DARK LUXURY SPA SERVICES -->
+        <section id="services" class="py-12 sm:py-16 px-4 max-w-5xl mx-auto">
+            <div class="text-center mb-10">
+                <span class="text-xs font-bold uppercase tracking-[0.25em] text-orchidMagenta">Holistic Wellness</span>
+                <h2 class="mt-2 font-serif font-extrabold text-3xl sm:text-4xl text-white">
+                    Signature <span class="text-spaGold">Spa Therapies</span>
+                </h2>
+                <p class="mt-2 text-sm sm:text-base text-amber-100/75 max-w-xl mx-auto">
+                    Experience tranquil relaxation in Haridwar with aromatic essential oils, warm soothing ambience, and expert care.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6">
+                <!-- Service 1 -->
+                <div class="rounded-2xl bg-[#120B10] border border-spaGold/35 hover:border-spaGold p-6 flex flex-col justify-between shadow-2xl transition">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="w-11 h-11 rounded-xl bg-spaGold/10 border border-spaGold/40 flex items-center justify-center text-spaGold text-xl">
+                                <i class="fa-solid fa-spa"></i>
+                            </span>
+                            <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-orchidMagenta/15 text-orchidLight border border-orchidMagenta/40">
+                                Most Popular
+                            </span>
+                        </div>
+                        <h3 class="font-serif font-bold text-xl text-white">Full Body Relaxation</h3>
+                        <p class="mt-2 text-sm text-amber-100/75 leading-relaxed">
+                            Gentle, flowing strokes with warm herbal oils designed to melt away travel fatigue, calm the nervous system, and restore total body balance.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-spaGold/15 flex items-center justify-between gap-2">
+                        <a href="tel:+919997376448" class="text-sm font-bold text-spaGold hover:text-white transition">
+                            <i class="fa-solid fa-phone mr-1"></i> +91 9997376448
+                        </a>
+                        <a href="https://wa.me/919997376448?text=Hello%20Black%20Orchid%20Spa%2C%20could%20you%20please%20tell%20me%20more%20about%20it%3F" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-green-600 hover:bg-green-500 text-white text-xs font-bold transition">
+                            <i class="fa-brands fa-whatsapp text-sm"></i> Book on WhatsApp
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="rounded-2xl bg-[#120B10] border border-spaGold/35 hover:border-spaGold p-6 flex flex-col justify-between shadow-2xl transition">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="w-11 h-11 rounded-xl bg-spaGold/10 border border-spaGold/40 flex items-center justify-center text-spaGold text-xl">
+                                <i class="fa-solid fa-droplet"></i>
+                            </span>
+                            <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-spaGold/10 text-spaGoldLight border border-spaGold/30">
+                                Essential Oils
+                            </span>
+                        </div>
+                        <h3 class="font-serif font-bold text-xl text-white">Aromatherapy &amp; Essential Oils</h3>
+                        <p class="mt-2 text-sm text-amber-100/75 leading-relaxed">
+                            Infused with pure floral and orchid essential oils to uplift your mood, relieve stress, and leave your skin deeply nourished and radiant.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-spaGold/15 flex items-center justify-between gap-2">
+                        <a href="tel:+919997376448" class="text-sm font-bold text-spaGold hover:text-white transition">
+                            <i class="fa-solid fa-phone mr-1"></i> +91 9997376448
+                        </a>
+                        <a href="https://wa.me/919997376448?text=Hello%20Black%20Orchid%20Spa%2C%20could%20you%20please%20tell%20me%20more%20about%20it%3F" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-green-600 hover:bg-green-500 text-white text-xs font-bold transition">
+                            <i class="fa-brands fa-whatsapp text-sm"></i> Book on WhatsApp
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="rounded-2xl bg-[#120B10] border border-spaGold/35 hover:border-spaGold p-6 flex flex-col justify-between shadow-2xl transition">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="w-11 h-11 rounded-xl bg-spaGold/10 border border-spaGold/40 flex items-center justify-center text-spaGold text-xl">
+                                <i class="fa-solid fa-hands-holding"></i>
+                            </span>
+                            <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-spaGold/10 text-spaGoldLight border border-spaGold/30">
+                                Muscle Relief
+                            </span>
+                        </div>
+                        <h3 class="font-serif font-bold text-xl text-white">Deep Tissue &amp; Stress Relief</h3>
+                        <p class="mt-2 text-sm text-amber-100/75 leading-relaxed">
+                            Targeted firm pressure focusing on deep muscle tension, stiff shoulders, and lower back discomfort for lasting physical rejuvenation.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-spaGold/15 flex items-center justify-between gap-2">
+                        <a href="tel:+919997376448" class="text-sm font-bold text-spaGold hover:text-white transition">
+                            <i class="fa-solid fa-phone mr-1"></i> +91 9997376448
+                        </a>
+                        <a href="https://wa.me/919997376448?text=Hello%20Black%20Orchid%20Spa%2C%20could%20you%20please%20tell%20me%20more%20about%20it%3F" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-green-600 hover:bg-green-500 text-white text-xs font-bold transition">
+                            <i class="fa-brands fa-whatsapp text-sm"></i> Book on WhatsApp
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="rounded-2xl bg-[#120B10] border border-spaGold/35 hover:border-spaGold p-6 flex flex-col justify-between shadow-2xl transition">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="w-11 h-11 rounded-xl bg-spaGold/10 border border-spaGold/40 flex items-center justify-center text-spaGold text-xl">
+                                <i class="fa-solid fa-fire-flame-curved"></i>
+                            </span>
+                            <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-spaGold/10 text-spaGoldLight border border-spaGold/30">
+                                Signature Ritual
+                            </span>
+                        </div>
+                        <h3 class="font-serif font-bold text-xl text-white">Herbal &amp; Hot Stone Therapy</h3>
+                        <p class="mt-2 text-sm text-amber-100/75 leading-relaxed">
+                            Smooth heated volcanic stones paired with traditional Indian herbal wellness techniques to boost circulation and awaken inner harmony.
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-spaGold/15 flex items-center justify-between gap-2">
+                        <a href="tel:+919997376448" class="text-sm font-bold text-spaGold hover:text-white transition">
+                            <i class="fa-solid fa-phone mr-1"></i> +91 9997376448
+                        </a>
+                        <a href="https://wa.me/919997376448?text=Hello%20Black%20Orchid%20Spa%2C%20could%20you%20please%20tell%20me%20more%20about%20it%3F" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-green-600 hover:bg-green-500 text-white text-xs font-bold transition">
+                            <i class="fa-brands fa-whatsapp text-sm"></i> Book on WhatsApp
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- WHY CHOOSE BLACK ORCHID SPA HARIDWAR -->
+        <section class="py-10 px-4 bg-[#120B10]/85 border-y border-spaGold/20">
+            <div class="max-w-5xl mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+                    <div class="p-5 rounded-2xl bg-[#090608]/90 border border-spaGold/25">
+                        <div class="w-12 h-12 mx-auto mb-3 rounded-full bg-spaGold/10 text-spaGold flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-spa"></i>
+                        </div>
+                        <h3 class="font-serif font-bold text-lg text-white">Peaceful Candlelit Ambience</h3>
+                        <p class="mt-1.5 text-sm text-amber-100/70">
+                            Serene, softly lit private rooms designed for complete mental calm in the heart of Haridwar.
+                        </p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-[#090608]/90 border border-spaGold/25">
+                        <div class="w-12 h-12 mx-auto mb-3 rounded-full bg-spaGold/10 text-spaGold flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-user-check"></i>
+                        </div>
+                        <h3 class="font-serif font-bold text-lg text-white">Experienced Therapists</h3>
+                        <p class="mt-1.5 text-sm text-amber-100/70">
+                            Skilled, courteous professionals dedicated to personalized comfort and authentic wellness care.
+                        </p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-[#090608]/90 border border-spaGold/25">
+                        <div class="w-12 h-12 mx-auto mb-3 rounded-full bg-spaGold/10 text-spaGold flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-shield-heart"></i>
+                        </div>
+                        <h3 class="font-serif font-bold text-lg text-white">100% Hygienic &amp; Private</h3>
+                        <p class="mt-1.5 text-sm text-amber-100/70">
+                            Fresh linens, sanitized suites, and premium natural oils for every single guest visit.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BOTTOM HIGHLIGHTED CONTACT SECTION -->
+        <section class="py-12 sm:py-16 px-4 max-w-4xl mx-auto text-center">
+            <div class="rounded-3xl bg-gradient-to-b from-[#120B10] to-[#090608] border-2 border-spaGold/65 p-7 sm:p-10 shadow-2xl">
+                <span class="inline-flex items-center gap-1.5 px-4 py-1 rounded-full bg-spaGold/15 text-spaGold text-xs font-bold uppercase tracking-widest mb-3">
+                    <i class="fa-solid fa-location-dot text-red-500"></i> Haridwar, Uttarakhand
+                </span>
+                <h2 class="font-serif font-black text-3xl sm:text-4xl text-white uppercase">
+                    Black <span class="text-spaGold">Orchid</span> Spa
+                </h2>
+                <p class="mt-2 font-serif italic text-lg sm:text-xl text-spaGoldLight">
+                    Relax... Rejuvenate... Feel the Difference...
+                </p>
+
+                <!-- Highlighted Number -->
+                <div class="mt-6">
+                    <p class="text-xs uppercase tracking-widest text-amber-200/70 font-semibold">Call or WhatsApp For Booking</p>
+                    <a href="tel:+919997376448" class="block mt-1 font-sans font-black text-3xl sm:text-5xl text-spaGold hover:text-white transition">
+                        +91 9997376448
+                    </a>
+                </div>
+
+                <div class="mt-7 flex flex-col sm:flex-row items-center justify-center gap-4 max-w-xl mx-auto">
+                    <a href="tel:+919997376448" class="call-banner-btn w-full sm:w-1/2 py-3.5 px-6 rounded-full text-white font-black text-base sm:text-lg flex items-center justify-center gap-2.5">
+                        <i class="fa-solid fa-phone"></i>
+                        <span>Call +91 9997376448</span>
+                    </a>
+                    <a href="https://wa.me/919997376448?text=Hello%20Black%20Orchid%20Spa%2C%20could%20you%20please%20tell%20me%20more%20about%20it%3F" target="_blank" rel="noopener noreferrer" class="whatsapp-btn w-full sm:w-1/2 py-3.5 px-6 rounded-full text-white font-black text-base sm:text-lg flex items-center justify-center gap-2.5">
+                        <i class="fa-brands fa-whatsapp text-xl"></i>
+                        <span>WhatsApp Chat</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-[#090608] border-t border-spaGold/25 py-6 px-4 text-center text-xs sm:text-sm text-amber-100/70">
+        <p class="font-bold text-white text-base">Black Orchid Spa — Haridwar</p>
+        <p class="mt-1">Phone &amp; WhatsApp: <a href="tel:+919997376448" class="text-spaGold font-bold">+91 9997376448</a></p>
+        <p class="mt-2 text-xs text-amber-100/50">&copy; 2026 Black Orchid Spa Haridwar. All Rights Reserved.</p>
+    </footer>
+
+    <!-- STICKY MOBILE BOTTOM ACTION BAR -->
+    <div class="fixed bottom-0 inset-x-0 z-50 md:hidden bg-[#090608]/95 backdrop-blur-md border-t-2 border-spaGold/75 px-3 py-2.5 shadow-[0_-8px_25px_rgba(0,0,0,0.95)]">
+        <div class="grid grid-cols-2 gap-2.5 max-w-md mx-auto">
+            <a href="tel:+919997376448" class="call-banner-btn py-2.5 px-3 rounded-full text-white font-black text-sm flex items-center justify-center gap-2">
+                <i class="fa-solid fa-phone"></i>
+                <span>Call Now</span>
+            </a>
+            <a href="https://wa.me/919997376448?text=Hello%20Black%20Orchid%20Spa%2C%20could%20you%20please%20tell%20me%20more%20about%20it%3F" target="_blank" rel="noopener noreferrer" class="whatsapp-btn py-2.5 px-3 rounded-full text-white font-black text-sm flex items-center justify-center gap-2">
+                <i class="fa-brands fa-whatsapp text-lg"></i>
+                <span>WhatsApp</span>
+            </a>
         </div>
     </div>
 
-    <footer>
-        <p>&copy; 2026 Black Orchid Spa. All Rights Reserved.</p>
-        <p>Call Us: <a href="tel:+919997376448">+91 9997376448</a></p>
-    </footer>
+    <!-- Custom Toast Notification & Copy Logic -->
+    <div id="toastMessage" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-2.5 rounded-full bg-spaGold text-[#090608] font-bold text-sm shadow-2xl">
+        Number copied: +91 9997376448
+    </div>
 
+    <script>
+        function copyPhoneNumber() {
+            const tempInput = document.createElement('input');
+            tempInput.value = '+91 9997376448';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            const copyText = document.getElementById('copyText');
+            const toast = document.getElementById('toastMessage');
+            copyText.textContent = 'Copied!';
+            toast.classList.remove('hidden');
+
+            setTimeout(() => {
+                copyText.textContent = 'Copy Phone Number';
+                toast.classList.add('hidden');
+            }, 2500);
+        }
+    </script>
 </body>
 </html>
